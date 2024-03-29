@@ -6,50 +6,53 @@ The main objective of this project is to maintain public health and to have a be
 ## Sprint 1 (2 weeks)
 
 ### Sprint Goal:
-- Implement basic functionality for reporting infectious diseases and ensure system security.
+- Implement the basic functions for reporting infectious diseases .
 
 - Implement secure data storage with restricted access
 - Set up user authentication and authorization mechanisms
 - Develop a simple form for users to report infectious diseases
 - Allow users to enter personal information: full name, date of birth, nationality, and A-number
+- Allow users to input the infectious disease and attach supporting documents
 - Validate date of birth input format (MM/DD/YYYY)
 - Validate A-number length (9 integers, no letters)
 - Assign a unique ID to new users
+- Identify existing users by their A-number
 
 ## Sprint 2 (2 weeks)
 
 ### Sprint Goal:
-- Enhance usability and performance aspects of the system.
+- Improve the usability, performance aspects of the system and improve the system's security .
 
-- Design a clear and intuitive user interface for reporting infectious diseases
-- Create user-friendly forms for entering personal information and disease details
-- Optimize database queries and system processes for fast loading times
-- Conduct performance testing to ensure the main page loads within seconds
-- Document system architecture and data flow for clarity
-- Establish coding standards and guidelines for consistent development
+- Enhance the user interface to facilitate the upload of the user's data
+- Optimize database queries and system processes for faster loading times
+- Conduct performance testings on a constant basis, to ensure the fluidity of the website
+- Document the system's architecture and its data flow for clarity
+
 
 ## Sprint 3 (2 weeks)
 
 ### Sprint Goal:
-- Focus on data protection, reliability, and system maintenance.
+- Focus on data protection, and work on the reliability of the system, and its constant maintenance.
 
-- Define data retention policies to comply with privacy regulations
+- Do not hold the user's data for longer than needed 
+- Do not sell the user's data 
 - Encrypt sensitive user data during storage and transmission
-- Implement automated monitoring and alerting for system uptime
+- Maitain the functionality of the platform on 24/7 basis
 - Develop a backup and recovery plan for data protection
-- Identify existing users by their A-number
+
 
 ## Sprint 4 (2 weeks)
 
 ### Sprint Goal:
-- Complete user stories related to reporting diseases and enhance user interaction.
+-  Verify the functionality of the system, and work on keeping the user updated 
 
-- Allow users to input the infectious disease and attach supporting documents
 - Verify all required fields are filled before report submission
 - Display confirmation message upon successful report submission
 - Enable users to receive updates on report status via secure messages
+- Dvelop a confirmation message to the user when succesfully completing the application
 - Develop a view to display immigrant information including infectious diseases reported
 - Enable USCIS officials to notify immigrants of missing/incorrect information and next steps
+- Update the user of current state of his application through secure messages
 
 ## Conclusion
 
