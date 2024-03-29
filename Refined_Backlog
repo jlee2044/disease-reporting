@@ -1,0 +1,56 @@
+# Project Introduction
+
+The Infectious Disease Reporting System aims to allow immigrants to notify USCIS (United States Citizenship and Immigration Services) regarding any diseases that they may have, through our platform . The USCIS officials have the ability to examine the information provided , in order to make sure of the immigrant’s health situation and inform them about any possible steps that need to be taken depending on the severity of the disease that they are holding .
+The main objective of this project is to maintain public health and to have a better management of the immigrant’s data , in a way that it assures its privacy .
+
+## Sprint 1 (2 weeks)
+
+### Sprint Goal:
+- Implement basic functionality for reporting infectious diseases and ensure system security.
+
+- Implement secure data storage with restricted access
+- Set up user authentication and authorization mechanisms
+- Develop a simple form for users to report infectious diseases
+- Allow users to enter personal information: full name, date of birth, nationality, and A-number
+- Validate date of birth input format (MM/DD/YYYY)
+- Validate A-number length (9 integers, no letters)
+- Assign a unique ID to new users
+
+## Sprint 2 (2 weeks)
+
+### Sprint Goal:
+- Enhance usability and performance aspects of the system.
+
+- Design a clear and intuitive user interface for reporting infectious diseases
+- Create user-friendly forms for entering personal information and disease details
+- Optimize database queries and system processes for fast loading times
+- Conduct performance testing to ensure the main page loads within seconds
+- Document system architecture and data flow for clarity
+- Establish coding standards and guidelines for consistent development
+
+## Sprint 3 (2 weeks)
+
+### Sprint Goal:
+- Focus on data protection, reliability, and system maintenance.
+
+- Define data retention policies to comply with privacy regulations
+- Encrypt sensitive user data during storage and transmission
+- Implement automated monitoring and alerting for system uptime
+- Develop a backup and recovery plan for data protection
+- Identify existing users by their A-number
+
+## Sprint 4 (2 weeks)
+
+### Sprint Goal:
+- Complete user stories related to reporting diseases and enhance user interaction.
+
+- Allow users to input the infectious disease and attach supporting documents
+- Verify all required fields are filled before report submission
+- Display confirmation message upon successful report submission
+- Enable users to receive updates on report status via secure messages
+- Develop a view to display immigrant information including infectious diseases reported
+- Enable USCIS officials to notify immigrants of missing/incorrect information and next steps
+
+## Conclusion
+
+This refined backlog offers the necessary steps that are needed to build the Infectious Disease Reporting System. The tasks have been organized into sprints, where each sprint has its own specific objective that needs to be met. All of the tasks need to be done following their appropriate timeline, in order to successfully build and launch the project. 
