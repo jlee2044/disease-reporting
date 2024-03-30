@@ -3,8 +3,8 @@ package com.example;
 public class Document {
     private int documentID;
     private String name;
-    private String type; // e.g., "PDF", "Image", "Text"
-    private byte[] content; // The actual content of the document, typically stored as a byte array
+    private String type; //"PDF", "Image", "Text"
+    private byte[] content; //content of the document
 
     public Document(String name, String type, byte[] content) {
         this.name = name;
