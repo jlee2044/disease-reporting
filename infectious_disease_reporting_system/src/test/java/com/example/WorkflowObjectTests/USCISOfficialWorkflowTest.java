@@ -15,7 +15,7 @@ public class USCISOfficialWorkflowTest {
     //test to change the form to reviewed
     @Test
     public void testUSCISOfficialReviewForm() {
-        USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
+        USCISOfficial official = new USCISOfficial("official", "official@gmail.com", "password", 1);
         Form form = new Form(1, "COVID-19");
         official.reviewForm(form);
         assertEquals("Reviewed", form.getStatus());
@@ -24,7 +24,7 @@ public class USCISOfficialWorkflowTest {
     //test to approve the form
     @Test
     public void testUSCISOfficialAuthorizeForm() {
-        USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
+        USCISOfficial official = new USCISOfficial("official", "official@gmail.com", "password", 1);
         Form form = new Form(1, "COVID-19");
         official.authorizeForm(form);
         assertEquals("Approved", form.getStatus());
@@ -33,7 +33,7 @@ public class USCISOfficialWorkflowTest {
     //test to make the form pending review
     @Test
     public void testUSCISOfficialReviewFormFail() {
-        USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
+        USCISOfficial official = new USCISOfficial("official", "official@gmail.com", "password", 1);
         Form form = new Form(1, "COVID-19");
         official.reviewForm(form);
         assertEquals("Pending", form.getStatus());
@@ -42,7 +42,7 @@ public class USCISOfficialWorkflowTest {
     //test to see if the form has been reviewed which will fail
     @Test
     public void testUSCISOfficialAuthorizeFormFail() {
-        USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
+        USCISOfficial official = new USCISOfficial("official", "official@gmail.com", "password", 1);
         Form form = new Form(1, "COVID-19");
         official.authorizeForm(form);
         assertEquals("Reviewed", form.getStatus());
@@ -51,8 +51,8 @@ public class USCISOfficialWorkflowTest {
     //test to sent a notification to a user that fails for now
     @Test
     public void testUSCISOfficialSendNotificationFail() {
-        USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
-        ImmigrantUser user = new ImmigrantUser("user", "user@example.com", "password123", 0);
+        USCISOfficial official = new USCISOfficial("official", "official@gmail.com", "password", 1);
+        ImmigrantUser user = new ImmigrantUser("user", "user@gmail.com", "password", 0);
         official.sendNotification(user, "Your form has been reviewed.");
     }
 }

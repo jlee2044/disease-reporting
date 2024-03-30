@@ -18,11 +18,11 @@ public class DatabaseServiceTest {
     //testing saving a new user into the databse
     @Test
     public void testSaveNewUser() {
-        databaseService.saveUser("user1", "user1@example.com", "password", 0);
+        databaseService.saveUser("user1", "user1@gmail.com", "password", 0);
         User user = databaseService.getUserByUsername("user1");
         assertNotNull(user);
         assertEquals("user1", user.getUsername());
-        assertEquals("user1@example.com", user.getEmail());
+        assertEquals("user1@gmail.com", user.getEmail());
         assertEquals(0, user.getPermission());
         assertEquals(1, user.getUserID());
     }
@@ -30,11 +30,11 @@ public class DatabaseServiceTest {
     //testing updating the user that already exists in the databse
     @Test
     public void testUpdateExistingUser() {
-        databaseService.saveUser("user2", "user2@example.com", "password", 0);
-        databaseService.saveUser("user2", "user2@example.com", "newpassword", 1);
+        databaseService.saveUser("user2", "user2@gmail.com", "password", 0);
+        databaseService.saveUser("user2", "user2@gmail.com", "newpassword", 1);
         User user = databaseService.getUserByUsername("user2");
         assertNotNull(user);
-        assertEquals("user2@example.com", user.getEmail());
+        assertEquals("user2@gmail.com", user.getEmail());
         assertEquals(1, user.getPermission());
     }
 
