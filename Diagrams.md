@@ -7,7 +7,7 @@
 
 ### Shared Class Diagram : 
 
-<img width="626" alt="Screenshot 2024-03-29 at 8 49 37 PM" src="https://github.com/yeva-eva/Infectious-Disease-Reporting-Project/assets/128190993/a899258b-114f-4aae-8cfb-48110c7b8284">
+<img width="817" alt="Screenshot 2024-03-29 at 10 42 26 PM" src="https://github.com/yeva-eva/Infectious-Disease-Reporting-Project/assets/128190993/ad5f1ab2-ebb7-40cf-9ea8-7106f455032e">
 
 ### Activity Diagram : 
 
