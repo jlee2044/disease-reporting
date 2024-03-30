@@ -6,8 +6,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.example.Document;
 import com.example.Form;
 
+//class to test the Form class
 public class FormTest {
 
+    //testing the form creation
     @Test
     public void testFormCreation() {
         Form form = new Form(1, "Denge Fever");
@@ -17,6 +19,7 @@ public class FormTest {
         assertTrue(form.getDocuments().isEmpty());
     }
 
+    //testing the setting and updating of the form id
     @Test
     public void testSetFormID() {
         Form form = new Form(1, "COVID-19");
@@ -24,6 +27,7 @@ public class FormTest {
         assertEquals(10, form.getFormID());
     }
 
+    //testing the setting and updating of the userd ID if assigned to the wrong user
     @Test
     public void testSetUserID() {
         Form form = new Form(1, "Yellow Fever");
@@ -31,6 +35,7 @@ public class FormTest {
         assertEquals(2, form.getUserID());
     }
 
+    //testing the name of the dissease reported setter
     @Test
     public void testSetDiseaseName() {
         Form form = new Form(1, "COVID-19");
@@ -38,6 +43,7 @@ public class FormTest {
         assertEquals("Flu", form.getDiseaseName());
     }
 
+    //testing the status setting of the form (Revieved, In Queue, Approved, other)
     @Test
     public void testSetStatus() {
         Form form = new Form(1, "COVID-19");
@@ -45,6 +51,7 @@ public class FormTest {
         assertEquals("Reviewed", form.getStatus());
     }
 
+    //testing the method for adding the document
     @Test
     public void testAddDocument() {
         Form form = new Form(1, "COVID-19");

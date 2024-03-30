@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.example.DatabaseService;
 
+//test class for the databese
 public class DatabaseServiceTest {
     private DatabaseService databaseService;
 
@@ -14,6 +15,7 @@ public class DatabaseServiceTest {
         databaseService = new DatabaseService();
     }
 
+    //testing saving a new user into the databse
     @Test
     public void testSaveNewUser() {
         databaseService.saveUser("user1", "user1@example.com", "password", 0);
@@ -25,6 +27,7 @@ public class DatabaseServiceTest {
         assertEquals(1, user.getUserID());
     }
 
+    //testing updating the user that already exists in the databse
     @Test
     public void testUpdateExistingUser() {
         databaseService.saveUser("user2", "user2@example.com", "password", 0);
@@ -35,6 +38,7 @@ public class DatabaseServiceTest {
         assertEquals(1, user.getPermission());
     }
 
+    //testing to see if a user is in the system but they are not
     @Test
     public void testGetNonExistingUser() {
         User user = databaseService.getUserByUsername("nonexistinguser");

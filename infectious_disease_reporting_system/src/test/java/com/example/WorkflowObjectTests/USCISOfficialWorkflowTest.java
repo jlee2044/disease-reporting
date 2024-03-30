@@ -9,8 +9,10 @@ import com.example.Form;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+//class for testing the workflow of the USCIS official
 public class USCISOfficialWorkflowTest {
 
+    //test to change the form to reviewed
     @Test
     public void testUSCISOfficialReviewForm() {
         USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
@@ -19,6 +21,7 @@ public class USCISOfficialWorkflowTest {
         assertEquals("Reviewed", form.getStatus());
     }
 
+    //test to approve the form
     @Test
     public void testUSCISOfficialAuthorizeForm() {
         USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
@@ -27,24 +30,25 @@ public class USCISOfficialWorkflowTest {
         assertEquals("Approved", form.getStatus());
     }
 
+    //test to make the form pending review
     @Test
     public void testUSCISOfficialReviewFormFail() {
         USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
         Form form = new Form(1, "COVID-19");
         official.reviewForm(form);
-        // This test is expected to fail because the form status is intentionally set incorrectly
         assertEquals("Pending", form.getStatus());
     }
 
+    //test to see if the form has been reviewed which will fail
     @Test
     public void testUSCISOfficialAuthorizeFormFail() {
         USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
         Form form = new Form(1, "COVID-19");
         official.authorizeForm(form);
-        // This test is expected to fail because the form status is intentionally set incorrectly
         assertEquals("Reviewed", form.getStatus());
     }
 
+    //test to sent a notification to a user that fails for now
     @Test
     public void testUSCISOfficialSendNotificationFail() {
         USCISOfficial official = new USCISOfficial("official", "official@example.com", "password123", 1);
