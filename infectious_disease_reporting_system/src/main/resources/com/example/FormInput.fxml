@@ -24,9 +24,9 @@
             <Text layoutX="52.0" layoutY="170.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Phone Number :" wrappingWidth="92.21630859375" />
             <TextArea layoutX="161.0" layoutY="190.0" prefHeight="116.0" prefWidth="230.0" promptText="Report any dieseases you have ." />
             <Text layoutX="52.0" layoutY="203.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Report Diseases :" wrappingWidth="105.21630859375" />
-            <Button layoutX="186.0" layoutY="328.0" mnemonicParsing="false" onAction="#multifilechooser" prefHeight="32.0" prefWidth="91.0" text="Upload" />
+            <Button layoutX="186.0" layoutY="328.0" mnemonicParsing="false" onAction="#handleDocumentUpload" prefHeight="32.0" prefWidth="91.0" text="Upload" />
             <Text layoutX="32.0" layoutY="349.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Upload medical records :" wrappingWidth="144.21630859375" />
-            <Button layoutX="177.0" layoutY="418.0" mnemonicParsing="false" onAction="#hangleFormSubmission" text="SUBMIT" />
+            <Button layoutX="177.0" layoutY="418.0" mnemonicParsing="false" onAction="#handleUserOptionsPortal" text="SUBMIT" />
          </children>
       </AnchorPane>
    </right>

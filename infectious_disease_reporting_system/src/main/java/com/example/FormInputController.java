@@ -27,7 +27,7 @@ public class FormInputController {
     private Label creationMessage;
 
     @FXML
-    public void handleCreateAccount() {
+    public void handleDocumentUpload() {
         String username = newUsernameField.getText();
         String email = emailField.getText();
         String password = newPasswordField.getText();
@@ -40,9 +40,9 @@ public class FormInputController {
     }
 
     @FXML
-    public void handleFormSubmission(ActionEvent event) {
+    public void handleUserOptionsPortal(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/Login.fxml")); 
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserOptionsPortal.fxml")); 
             Parent root = loader.load();
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();  

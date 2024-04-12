@@ -54,4 +54,21 @@ public class LoginController {
             // Handle the exception
         }
     }
+
+    @FXML
+    private void handleLogin(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserOptionsPortal.fxml"));
+            Parent createLoginParent = loader.load();
+
+            Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+
+            Scene createLoginScene = new Scene(createLoginParent);
+            stage.setScene(createLoginScene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Handle the exception
+        }
+    }
 }
