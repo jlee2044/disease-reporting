@@ -42,20 +42,31 @@ public class USCISOfficialPortalController {
     }
 
     private void populateTree(TreeItem<SubmissionDetail> root) {
-        TreeItem<SubmissionDetail> aNumberItem = new TreeItem<>(new SubmissionDetail("A123456789", ""));
+        // First A number
+        TreeItem<SubmissionDetail> aNumberItem1 = new TreeItem<>(new SubmissionDetail("A123456789", ""));
+        TreeItem<SubmissionDetail> formItem1 = new TreeItem<>(new SubmissionDetail("Form 1", ""));
+        aNumberItem1.getChildren().add(formItem1);
         
-        TreeItem<SubmissionDetail> formItem = new TreeItem<>(new SubmissionDetail("Form 1", ""));
-        aNumberItem.getChildren().add(formItem);
-        
-        TreeItem<SubmissionDetail> dateItem = new TreeItem<>(new SubmissionDetail("Submitted on 01/01/2024", ""));
-        TreeItem<SubmissionDetail> submitterItem = new TreeItem<>(new SubmissionDetail("Name: John Doe", ""));
-        TreeItem<SubmissionDetail> locationItem = new TreeItem<>(new SubmissionDetail("Nationality: USA", ""));
-        TreeItem<SubmissionDetail> phoneItem = new TreeItem<>(new SubmissionDetail("Phone number: +1234567890", ""));
-        TreeItem<SubmissionDetail> reportItem = new TreeItem<>(new SubmissionDetail("Reported dissease: cholera", ""));
-        
-        formItem.getChildren().addAll(dateItem, submitterItem, locationItem, phoneItem, reportItem);
-        
-        root.getChildren().add(aNumberItem);
+        TreeItem<SubmissionDetail> dateItem1 = new TreeItem<>(new SubmissionDetail("Submitted on 01/01/2024", ""));
+        TreeItem<SubmissionDetail> submitterItem1 = new TreeItem<>(new SubmissionDetail("Name: John Doe", ""));
+        TreeItem<SubmissionDetail> locationItem1 = new TreeItem<>(new SubmissionDetail("Nationality: USA", ""));
+        TreeItem<SubmissionDetail> phoneItem1 = new TreeItem<>(new SubmissionDetail("Phone number: +1234567890", ""));
+        TreeItem<SubmissionDetail> reportItem1 = new TreeItem<>(new SubmissionDetail("Reported disease: Cholera", ""));
+        formItem1.getChildren().addAll(dateItem1, submitterItem1, locationItem1, phoneItem1, reportItem1);
+    
+        // Second A number
+        TreeItem<SubmissionDetail> aNumberItem2 = new TreeItem<>(new SubmissionDetail("A987654321", ""));
+        TreeItem<SubmissionDetail> formItem2 = new TreeItem<>(new SubmissionDetail("Form 2", ""));
+        aNumberItem2.getChildren().add(formItem2);
+    
+        TreeItem<SubmissionDetail> dateItem2 = new TreeItem<>(new SubmissionDetail("Submitted on 02/02/2024", ""));
+        TreeItem<SubmissionDetail> submitterItem2 = new TreeItem<>(new SubmissionDetail("Name: Jane Smith", ""));
+        TreeItem<SubmissionDetail> locationItem2 = new TreeItem<>(new SubmissionDetail("Nationality: Canada", ""));
+        TreeItem<SubmissionDetail> phoneItem2 = new TreeItem<>(new SubmissionDetail("Phone number: +1987654321", ""));
+        TreeItem<SubmissionDetail> reportItem2 = new TreeItem<>(new SubmissionDetail("Reported disease: Typhoid", ""));
+        formItem2.getChildren().addAll(dateItem2, submitterItem2, locationItem2, phoneItem2, reportItem2);
+    
+        root.getChildren().addAll(aNumberItem1, aNumberItem2);
     }
 
     private void setupActionsColumn() {
