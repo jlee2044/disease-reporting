@@ -1,19 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="com.example.USCISOfficialPortalController" fillWidth="true">
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TreeTableColumn?>
+<?import javafx.scene.control.TreeTableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fillWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.USCISOfficialPortalController">
     <children>
         <!-- Header image container -->
         <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
-            <ImageView fx:id="headerImage" preserveRatio="false" fitWidth="600" fitHeight="100">
+            <ImageView fx:id="headerImage" fitHeight="100" fitWidth="600" preserveRatio="false">
                 <Image url="@images/USCIS_Portal.png" />
             </ImageView>
         </HBox>
         <!-- Label under the image -->
-        <Label fx:id="headerLabel" text="USCIS Official Portal" VBox.vgrow="NEVER">
+        <Label fx:id="headerLabel" prefHeight="26.0" prefWidth="157.0" text="USCIS Official Portal" VBox.vgrow="NEVER">
             <font>
                 <Font size="16" />
             </font>
@@ -29,6 +37,7 @@
                                 <TreeTableColumn fx:id="actionsColumn" minWidth="0.0" prefWidth="159.0" text="Actions" />
                             </columns>
                         </TreeTableView>
+                  <Button layoutX="447.0" layoutY="23.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
                     </children>
                 </AnchorPane>
             </content>
