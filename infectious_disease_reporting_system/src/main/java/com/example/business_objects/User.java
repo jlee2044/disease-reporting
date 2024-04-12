@@ -37,7 +37,7 @@ public abstract class User {
         return anumber;
     }
 
-    public void seanumber(String anumber) {
+    public void seanumber(int anumber) {
         this.anumber = anumber;
     }
 

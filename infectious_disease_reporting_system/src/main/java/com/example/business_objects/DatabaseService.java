@@ -11,15 +11,15 @@ public class DatabaseService {
         return users.get(username);
     }
 
-    public void saveUser(String username, String email, String password, int permission) {
+    public void saveUser(String username, int anumber, String email, String password, int permission) {
         User user = users.get(username);
         if (user == null) {
             // This is a new user
             lastUserId++;
             if (permission == 0) {
-                user = new ImmigrantUser(username, email, password, permission);
+                user = new ImmigrantUser(username, anumber, email, password, permission);
             } else if (permission == 1) {
-                user = new USCISOfficial(username, email, password, permission);
+                user = new USCISOfficial(username, anumber, email, password, permission);
             }
             user.setUserID(lastUserId);
             users.put(username, user);
