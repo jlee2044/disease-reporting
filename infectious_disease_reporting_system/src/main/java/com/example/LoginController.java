@@ -38,4 +38,26 @@ public class LoginController {
             // Handle the exception
         }
     }
+
+    @FXML
+    private void handleCreateUSCISOfficialPortal(ActionEvent event) {
+        System.out.println("Attempting to open USCIS Official Portal");
+        try {
+            // Load the FXML file for the USCIS Official Portal scene
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/USCISOfficialPortal.fxml"));
+            Parent uscisOfficialPortalParent = loader.load();
+
+            // Get the current stage from the event source, which is the button
+            Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+
+            // Set the USCIS Official Portal scene in the current stage
+            Scene uscisOfficialPortalScene = new Scene(uscisOfficialPortalParent);
+            stage.setScene(uscisOfficialPortalScene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Error loading USCIS Official Portal: ");
+            // Handle the exception
+        }
+    }
 }

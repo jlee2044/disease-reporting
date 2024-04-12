@@ -10,7 +10,6 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LoginController">
    <left>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
@@ -50,7 +49,8 @@
             <TextField layoutX="156.0" layoutY="174.0" />
             <PasswordField layoutX="156.0" layoutY="225.0" />
             <Button layoutX="166.0" layoutY="274.0" mnemonicParsing="false" text="Login" />
-            <Button layoutX="140.0" layoutY="310.0" mnemonicParsing="false" text="Create Account" onAction="#handleCreateAccountAction" />
+            <Button layoutX="140.0" layoutY="310.0" mnemonicParsing="false" onAction="#handleCreateAccountAction" text="Create Account" />
+            <Button layoutX="127.0" layoutY="347.0" mnemonicParsing="false" onAction="#handleCreateUSCISOfficialPortal" text="USCIS Official Portal" />
          </children>
       </AnchorPane>
    </center>
