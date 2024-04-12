@@ -1,3 +1,5 @@
+com/example/Document.class
+com/example/Form.class
 com/example/USCISOfficial.class
 com/example/DatabaseService.class
 module-info.class
@@ -6,5 +8,3 @@ com/example/User.class
 com/example/LoginController.class
 com/example/CreateAccountController.class
 com/example/Main.class
-com/example/Document.class
-com/example/Form.class
