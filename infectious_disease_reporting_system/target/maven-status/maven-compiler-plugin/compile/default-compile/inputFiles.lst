@@ -1,11 +1,10 @@
 /Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/business_objects/User.java
 /Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/business_objects/USCISOfficial.java
-/Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/src/login/Login.java
+/Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/LoginController.java
+/Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/CreateAccountController.java
 /Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/business_objects/DatabaseService.java
-/Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/SecondaryController.java
+/Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/Main.java
 /Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/business_objects/ImmigrantUser.java
 /Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/business_objects/Document.java
-/Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/App.java
 /Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/module-info.java
-/Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/PrimaryController.java
 /Users/yevanemchenko/Desktop/Infectious-Disease-Reporting-Project/infectious_disease_reporting_system/src/main/java/com/example/business_objects/Form.java
