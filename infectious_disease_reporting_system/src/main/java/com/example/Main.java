@@ -10,7 +10,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/com/example/Login.fxml")); // Adjust the path if necessary
+        Parent root = FXMLLoader.load(getClass().getResource("/com/example/Login.fxml")); 
         primaryStage.setTitle("Infectious Disease Reporting System");
         primaryStage.setScene(new Scene(root));
         primaryStage.show();
