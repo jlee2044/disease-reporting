@@ -10,4 +10,5 @@ com/example/ImmigrantUser.class
 com/example/User.class
 com/example/USCISOfficialPortalController.class
 com/example/Main.class
+com/example/FormInputController.class
 com/example/LoginController.class
