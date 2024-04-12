@@ -26,7 +26,7 @@ public class CreateAccountController {
     @FXML
     private Label creationMessage;
 
-    /* @FXML
+    @FXML
     public void handleCreateAccount() {
         String username = newUsernameField.getText();
         String email = emailField.getText();
@@ -37,22 +37,19 @@ public class CreateAccountController {
         } else {
             creationMessage.setText("Account created for " + username + "!");
         }
-    } */
+    }
 
     @FXML
     public void handleLogin(ActionEvent event) {
         try {
-            // Load the login screen FXML file
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/Login.fxml"));  // Adjust path as necessary
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/Login.fxml")); 
             Parent root = loader.load();
 
-            // Get the current window and set the scene to the loaded root
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();  // Get stage from the event source
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();  
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
-            // Optionally update UI or log error if loading fails
         }
     }
 }

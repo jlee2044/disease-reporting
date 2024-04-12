@@ -61,16 +61,16 @@ public class USCISOfficialPortalController {
                 }
     
                 TreeItem<SubmissionDetail> treeItem = getTreeTableRow().getTreeItem();
-                // Check if this is a direct child of the root item
+                //Check if this is a direct child of the root item
                 if (treeItem != null && treeItem.getParent() != null && treeItem.getParent().getParent() == null) {
                     HBox actionsBox = new HBox(10);
                     
-                    // Create and style the buttons
+                    //Create and style the buttons
                     Button approveButton = createButtonWithIcon("/com/example/images/approve.png");
                     Button denyButton = createButtonWithIcon("/com/example/images/deny.png");
                     Button contactButton = createButtonWithIcon("/com/example/images/contact.png");
                     
-                    // Set the action handlers for the buttons
+                    //Set the action handlers for the buttons
                     approveButton.setOnAction(event -> handleApprove(treeItem.getValue()));
                     denyButton.setOnAction(event -> handleDeny(treeItem.getValue()));
                     contactButton.setOnAction(event -> handleContact(treeItem.getValue()));
@@ -86,8 +86,8 @@ public class USCISOfficialPortalController {
     
     private Button createButtonWithIcon(String imagePath) {
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
-        icon.setFitHeight(16); // Icon height
-        icon.setFitWidth(16); // Icon width
+        icon.setFitHeight(16); 
+        icon.setFitWidth(16); 
         Button button = new Button("", icon);
         button.setStyle("-fx-background-color: transparent;");
         return button;
@@ -96,17 +96,17 @@ public class USCISOfficialPortalController {
 
     private void handleApprove(SubmissionDetail detail) {
         System.out.println("Approved: " + detail.getDetail());
-        // Implement approval logic
+        // need to implement
     }
 
     private void handleDeny(SubmissionDetail detail) {
         System.out.println("Denied: " + detail.getDetail());
-        // Implement denial logic
+        // need to implement
     }
 
     private void handleContact(SubmissionDetail detail) {
         System.out.println("Contact: " + detail.getDetail());
-        // Implement contact logic
+        // need to implement
     }
 
     public static class SubmissionDetail {
