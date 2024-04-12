@@ -1,20 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TreeTableColumn?>
-<?import javafx.scene.control.TreeTableView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<ScrollPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="com.example.USCISOfficialPortalController">
-  <content>
-    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="379.0" prefWidth="568.0">
-      <children>
-        <TreeTableView fx:id="treeTableView" layoutX="21.0" layoutY="66.0" prefHeight="291.0" prefWidth="522.0">
-          <columns>
-            <TreeTableColumn fx:id="formsColumn" prefWidth="362.0" text="Forms" />
-            <TreeTableColumn fx:id="actionsColumn" minWidth="0.0" prefWidth="159.0" text="Actions" />
-          </columns>
-        </TreeTableView>
-      </children>
-    </AnchorPane>
-  </content>
-</ScrollPane>
+<VBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="com.example.USCISOfficialPortalController" fillWidth="true">
+    <children>
+        <!-- Header image container -->
+        <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
+            <ImageView fx:id="headerImage" preserveRatio="false" fitWidth="600" fitHeight="100">
+                <Image url="@images/USCIS_Portal.png" />
+            </ImageView>
+        </HBox>
+        <!-- Label under the image -->
+        <Label fx:id="headerLabel" text="USCIS Official Portal" VBox.vgrow="NEVER">
+            <font>
+                <Font size="16" />
+            </font>
+        </Label>
+        <!-- ScrollPane and TreeTableView -->
+        <ScrollPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" VBox.vgrow="ALWAYS">
+            <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="379.0" prefWidth="568.0">
+                    <children>
+                        <TreeTableView fx:id="treeTableView" layoutX="21.0" layoutY="66.0" prefHeight="291.0" prefWidth="522.0">
+                            <columns>
+                                <TreeTableColumn fx:id="formsColumn" prefWidth="362.0" text="Forms" />
+                                <TreeTableColumn fx:id="actionsColumn" minWidth="0.0" prefWidth="159.0" text="Actions" />
+                            </columns>
+                        </TreeTableView>
+                    </children>
+                </AnchorPane>
+            </content>
+        </ScrollPane>
+    </children>
+</VBox>

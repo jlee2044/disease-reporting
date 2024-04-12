@@ -2,10 +2,12 @@ package com.example;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.HBox;
-import javafx.scene.control.TreeItem;
 import javafx.scene.control.cell.TreeItemPropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class USCISOfficialPortalController {
 
@@ -20,33 +22,32 @@ public class USCISOfficialPortalController {
 
     @FXML
     public void initialize() {
-        // Set up the columns
-        formsColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("detail"));
-        actionsColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("action"));
+        formsColumn.setCellValueFactory(cellData -> cellData.getValue().getValue().detailProperty());
+        actionsColumn.setCellValueFactory(cellData -> cellData.getValue().getValue().actionProperty());
 
-        // Create a root item (it will be hidden)
         TreeItem<SubmissionDetail> rootItem = new TreeItem<>(new SubmissionDetail("Root", ""));
         treeTableView.setRoot(rootItem);
         treeTableView.setShowRoot(false);
 
-        // Populate the tree
         populateTree(rootItem);
-
-        // Set cell factory for actions
         setupActionsColumn();
     }
 
     private void populateTree(TreeItem<SubmissionDetail> root) {
-        // Example data setup
         TreeItem<SubmissionDetail> aNumberItem = new TreeItem<>(new SubmissionDetail("A123456789", ""));
-        TreeItem<SubmissionDetail> formItem = new TreeItem<>(new SubmissionDetail("Form XYZ", ""));
-        TreeItem<SubmissionDetail> detailItem = new TreeItem<>(new SubmissionDetail("Submitted on 01/01/2024 by John Doe, USA, +1234567890, Reported: XYZ", ""));
-
+        
+        TreeItem<SubmissionDetail> formItem = new TreeItem<>(new SubmissionDetail("Form 1", ""));
         aNumberItem.getChildren().add(formItem);
-        formItem.getChildren().add(detailItem);
+        
+        TreeItem<SubmissionDetail> dateItem = new TreeItem<>(new SubmissionDetail("Submitted on 01/01/2024", ""));
+        TreeItem<SubmissionDetail> submitterItem = new TreeItem<>(new SubmissionDetail("Name: John Doe", ""));
+        TreeItem<SubmissionDetail> locationItem = new TreeItem<>(new SubmissionDetail("Nationality: USA", ""));
+        TreeItem<SubmissionDetail> phoneItem = new TreeItem<>(new SubmissionDetail("Phone number: +1234567890", ""));
+        TreeItem<SubmissionDetail> reportItem = new TreeItem<>(new SubmissionDetail("Reported dissease: cholera", ""));
+        
+        formItem.getChildren().addAll(dateItem, submitterItem, locationItem, phoneItem, reportItem);
+        
         root.getChildren().add(aNumberItem);
-
-        // More items can be added similarly
     }
 
     private void setupActionsColumn() {
@@ -56,23 +57,42 @@ public class USCISOfficialPortalController {
                 super.updateItem(item, empty);
                 if (empty) {
                     setGraphic(null);
-                } else {
+                    return;
+                }
+    
+                TreeItem<SubmissionDetail> treeItem = getTreeTableRow().getTreeItem();
+                // Check if this is a direct child of the root item
+                if (treeItem != null && treeItem.getParent() != null && treeItem.getParent().getParent() == null) {
                     HBox actionsBox = new HBox(10);
-                    Button approveButton = new Button("Approve");
-                    Button denyButton = new Button("Deny");
-                    Button contactButton = new Button("Contact");
-
-                    // Set actions or event handlers
-                    approveButton.setOnAction(event -> handleApprove(getTreeTableRow().getItem()));
-                    denyButton.setOnAction(event -> handleDeny(getTreeTableRow().getItem()));
-                    contactButton.setOnAction(event -> handleContact(getTreeTableRow().getItem()));
-
+                    
+                    // Create and style the buttons
+                    Button approveButton = createButtonWithIcon("/com/example/images/approve.png");
+                    Button denyButton = createButtonWithIcon("/com/example/images/deny.png");
+                    Button contactButton = createButtonWithIcon("/com/example/images/contact.png");
+                    
+                    // Set the action handlers for the buttons
+                    approveButton.setOnAction(event -> handleApprove(treeItem.getValue()));
+                    denyButton.setOnAction(event -> handleDeny(treeItem.getValue()));
+                    contactButton.setOnAction(event -> handleContact(treeItem.getValue()));
+                    
                     actionsBox.getChildren().addAll(approveButton, denyButton, contactButton);
                     setGraphic(actionsBox);
+                } else {
+                    setGraphic(null);
                 }
             }
         });
     }
+    
+    private Button createButtonWithIcon(String imagePath) {
+        ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
+        icon.setFitHeight(16); // Icon height
+        icon.setFitWidth(16); // Icon width
+        Button button = new Button("", icon);
+        button.setStyle("-fx-background-color: transparent;");
+        return button;
+    }
+    
 
     private void handleApprove(SubmissionDetail detail) {
         System.out.println("Approved: " + detail.getDetail());
@@ -89,29 +109,37 @@ public class USCISOfficialPortalController {
         // Implement contact logic
     }
 
-    class SubmissionDetail {
-        private String detail;
-        private String action;
+    public static class SubmissionDetail {
+        private StringProperty detail;
+        private StringProperty action;
 
         public SubmissionDetail(String detail, String action) {
-            this.detail = detail;
-            this.action = action;
+            this.detail = new SimpleStringProperty(this, "detail", detail);
+            this.action = new SimpleStringProperty(this, "action", action);
         }
 
         public String getDetail() {
+            return detail.get();
+        }
+
+        public StringProperty detailProperty() {
             return detail;
         }
 
         public void setDetail(String detail) {
-            this.detail = detail;
+            this.detail.set(detail);
         }
 
         public String getAction() {
+            return action.get();
+        }
+
+        public StringProperty actionProperty() {
             return action;
         }
 
         public void setAction(String action) {
-            this.action = action;
+            this.action.set(action);
         }
     }
 }
