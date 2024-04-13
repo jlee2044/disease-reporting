@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class DatabaseService {
     private Map<String, User> users = new HashMap<>();
-    private int lastUserId = 0; // Counter to keep track of the last used userID
+    private int lastUserId = 0; 
 
     public User getUserByUsername(String username) {
         return users.get(username);
