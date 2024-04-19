@@ -1,6 +1,8 @@
 ## Sprint 1 (2 weeks)
 
 ### Sprint Goal:
+- Focus on creating UI components for the users
+- Link the components together to allow users to switch between screens
 - Implement the basic functions for reporting infectious diseases.
 - Implement a database system with restricted access
 - Set up user authentication and authorization mechanisms

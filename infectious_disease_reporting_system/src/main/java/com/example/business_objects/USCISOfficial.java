@@ -1,8 +1,8 @@
 package com.example;
 
 public class USCISOfficial extends User {
-    public USCISOfficial(String username, int anumber, String email, String password, int permission) {
-        super(username, anumber, email, password, permission);
+    public USCISOfficial(String firstName, String lastName, String username, int anumber, String email, String password, int permission) {
+        super(firstName, lastName, username, anumber, email, password, permission);
     }
 
     public void reviewForm(Form form) {

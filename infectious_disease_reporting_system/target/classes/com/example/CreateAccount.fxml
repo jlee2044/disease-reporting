@@ -3,13 +3,13 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
-
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.CreateAccountController">
    <left>
@@ -37,14 +37,15 @@
                   <Font name="Arial" size="19.0" />
                </font>
             </Label>
-            <TextField layoutX="86.0" layoutY="293.0" />
-            <TextField layoutX="86.0" layoutY="252.0" />
-            <TextField layoutX="86.0" layoutY="210.0" />
-            <TextField layoutX="86.0" layoutY="163.0" />
-            <TextField layoutX="86.0" layoutY="117.0" />
-            <TextField layoutX="86.0" layoutY="71.0" />
-            <Button layoutX="198.0" layoutY="334.0" mnemonicParsing="false" text="Create" onAction="#handleLogin"/>
-            <CheckBox layoutX="15.0" layoutY="338.0" mnemonicParsing="false" text="USCIS Official" />
+            <PasswordField fx:id="passwordField" layoutX="86.0" layoutY="293.0" />
+            <TextField fx:id="usernameField" layoutX="86.0" layoutY="252.0" />
+            <TextField fx:id="emailField" layoutX="86.0" layoutY="210.0" />
+            <TextField fx:id="aNumberField" layoutX="86.0" layoutY="163.0" />
+            <TextField fx:id="lastNameField" layoutX="86.0" layoutY="117.0" />
+            <TextField fx:id="firstNameField" layoutX="86.0" layoutY="71.0" />
+            <Button layoutX="198.0" layoutY="334.0" mnemonicParsing="false" onAction="#handleCreateAccount" text="Create" />
+            <CheckBox fx:id="uscisOfficialCheckbox" layoutX="15.0" layoutY="338.0" mnemonicParsing="false" text="USCIS Official" />
+            <Label fx:id="creationMessage" layoutX="17.0" layoutY="50.0" prefHeight="17.0" prefWidth="346.0" textFill="red" />
          </children>
       </AnchorPane>
    </center>

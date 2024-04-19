@@ -1,6 +1,8 @@
 package com.example;
 
 public abstract class User {
+    protected String firstName;
+    protected String lastName;
     protected int userID; // This will be set after insertion into the database in numerical order when the user was added
     protected String username;
     protected int anumber;
@@ -8,7 +10,9 @@ public abstract class User {
     protected String password;
     protected int permission;
 
-    public User(String username, int anumber, String email, String password, int permission) {
+    public User(String firstName, String lastName, String username, int anumber, String email, String password, int permission) {
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.username = username;
         this.anumber = anumber;
         this.email = email;
@@ -16,6 +20,22 @@ public abstract class User {
         this.permission = permission;
     }
 
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName; 
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName; 
+    }
+    
     public int getUserID() {
         return userID;
     }

@@ -6,8 +6,8 @@ import java.util.List;
 public class ImmigrantUser extends User {
     private List<Form> forms;
 
-    public ImmigrantUser(String username, int anumber, String email, String password, int permission) {
-        super(username, anumber, email, password, permission);
+    public ImmigrantUser(String firstName, String lastName, String username, int anumber, String email, String password, int permission) {
+        super(firstName, lastName, username, anumber, email, password, permission);
         this.forms = new ArrayList<>();
     }
 
