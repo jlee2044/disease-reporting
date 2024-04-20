@@ -2,6 +2,7 @@ com/example/UserPortalController.class
 com/example/USCISOfficial.class
 com/example/NotificationsController.class
 com/example/CreateAccountController.class
+com/example/Notification.class
 com/example/Form.class
 com/example/DatabaseService.class
 com/example/USCISOfficialPortalController$1.class

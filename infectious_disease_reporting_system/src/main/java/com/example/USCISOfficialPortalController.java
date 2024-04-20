@@ -17,6 +17,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.Parent;
 import java.util.List;
+import java.util.Optional;
+import java.time.LocalDateTime;
 
 
 public class USCISOfficialPortalController {
@@ -31,6 +33,8 @@ public class USCISOfficialPortalController {
     private TreeTableColumn<SubmissionDetail, String> actionsColumn;
 
     private User currentUser;
+
+    private DatabaseService databaseService = DatabaseService.getInstance();
 
     public void setCurrentUser(User user) {
         this.currentUser = user;
@@ -54,11 +58,14 @@ public class USCISOfficialPortalController {
 
     private void populateTree(TreeItem<SubmissionDetail> root) {
         List<Form> forms = DatabaseService.getInstance().getAllForms();
+        System.out.println("Number of forms fetched: " + forms.size());  // Debug statement to check how many forms are fetched
+    
         for (Form form : forms) {
+            System.out.println("Form ID: " + form.getFormID() + ", User ID: " + form.getUserID());  // More detailed output for each form
+    
             TreeItem<SubmissionDetail> formItem = new TreeItem<>(new SubmissionDetail("Form ID: " + form.getFormID(), ""));
             root.getChildren().add(formItem);
     
-            // Add additional form details
             formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Full Name: " + form.getFullName(), "")));
             formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Nationality: " + form.getNationality(), "")));
             formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Disease Name: " + form.getDiseaseName(), "")));
@@ -66,6 +73,7 @@ public class USCISOfficialPortalController {
             formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Submitted on: " + form.getDateSubmitted().toString(), "")));
         }
     }
+    
     
     
     private void setupActionsColumn() {
@@ -101,6 +109,10 @@ public class USCISOfficialPortalController {
             }
         });
     }
+
+    private void updateTree() {
+        populateTree(treeTableView.getRoot());
+    }
     
     private Button createButtonWithIcon(String imagePath) {
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
@@ -113,19 +125,43 @@ public class USCISOfficialPortalController {
     
 
     private void handleApprove(SubmissionDetail detail) {
-        System.out.println("Approved: " + detail.getDetail());
-        // need to implement
+        Form form = databaseService.getFormById(Integer.parseInt(detail.getDetail().split(" ")[2]));
+        form.setStatus("Approved");
+        updateTree();
+        User user = databaseService.getUserById(form.getUserID());
+        sendNotification(user, "Your form with ID " + form.getFormID() + " has been approved.");
     }
-
+    
     private void handleDeny(SubmissionDetail detail) {
-        System.out.println("Denied: " + detail.getDetail());
-        // need to implement
+        Form form = databaseService.getFormById(Integer.parseInt(detail.getDetail().split(" ")[2]));
+        form.setStatus("Denied");
+        updateTree();
+        User user = databaseService.getUserById(form.getUserID());
+        sendNotification(user, "Your form with ID " + form.getFormID() + " has been denied.");
     }
-
+    
     private void handleContact(SubmissionDetail detail) {
-        System.out.println("Contact: " + detail.getDetail());
-        // need to implement
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Send Message");
+        dialog.setHeaderText("Send a custom message to the user");
+        dialog.setContentText("Message:");
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(message -> {
+            Form form = databaseService.getFormById(Integer.parseInt(detail.getDetail().split(" ")[2]));
+            User user = databaseService.getUserById(form.getUserID());
+            sendNotification(user, message);
+        });
     }
+    
+    private void sendNotification(User user, String message) {
+        LocalDateTime now = LocalDateTime.now();
+        Notification notification = new Notification(user.getUserID(), message, now);
+        databaseService.addNotification(user.getUserID(), notification);
+        if (user instanceof ImmigrantUser) {
+            ((ImmigrantUser) user).receiveUpdate(notification);
+        }
+    } 
+    
 
     @FXML
     public void handleLogin(ActionEvent event) {

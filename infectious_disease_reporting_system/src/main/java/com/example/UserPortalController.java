@@ -22,6 +22,7 @@ import java.util.List;
 import javafx.scene.layout.GridPane;
 import javafx.geometry.Insets;
 import java.util.Optional;
+import java.time.LocalDateTime;
 
 
 
@@ -148,7 +149,6 @@ public class UserPortalController {
             case "Disease Name":
                 form.setDiseaseName(value);
                 break;
-            // Add other cases as necessary
             default:
                 System.out.println("Field not found");
                 break;
@@ -208,6 +208,8 @@ public class UserPortalController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/Notifications.fxml"));
             Parent root = loader.load();
+            NotificationsController notificationsController = loader.getController();
+            notificationsController.setCurrentUser((ImmigrantUser) this.currentUser);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
