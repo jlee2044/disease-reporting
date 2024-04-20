@@ -33,17 +33,33 @@ public class LoginController {
         User user = databaseService.getUserByUsername(username);
         if (user != null) {
             if (user.checkPassword(password)) {
+                FXMLLoader loader = new FXMLLoader();  // Declare loader here
                 // Check user permissions to determine which portal to open
                 switch (user.getPermission()) {
                     case 1: // USCIS official
-                        switchScene(event, "/com/example/USCISOfficialPortal.fxml");
+                        loader.setLocation(getClass().getResource("/com/example/USCISOfficialPortal.fxml"));
                         break;
                     case 0: // Regular user
-                        switchScene(event, "/com/example/UserOptionsPortal.fxml");
+                        loader.setLocation(getClass().getResource("/com/example/UserOptionsPortal.fxml"));
                         break;
                     default:
                         feedbackLabel.setText("No valid permission set for this user.");
-                        break;
+                        return;
+                }
+                try {
+                    Parent root = loader.load();
+                    Object controller = loader.getController();
+                    if (controller instanceof USCISOfficialPortalController) {
+                        ((USCISOfficialPortalController) controller).setCurrentUser((USCISOfficial) user);
+                    } else if (controller instanceof UserOptionsPortalController) {
+                        ((UserOptionsPortalController) controller).setCurrentUser((ImmigrantUser) user);
+                    }
+                    Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+                    stage.setScene(new Scene(root));
+                    stage.show();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    feedbackLabel.setText("Error loading the scene: " + e.getMessage());
                 }
             } else {
                 feedbackLabel.setText("Incorrect password.");
@@ -52,6 +68,7 @@ public class LoginController {
             feedbackLabel.setText("Username does not exist.");
         }
     }
+    
 
     @FXML
     private void handleCreateAccountAction(ActionEvent event) {

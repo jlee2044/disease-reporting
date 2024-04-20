@@ -33,6 +33,11 @@ public class UserOptionsPortalController {
         // For example, setting the text of the header label:
         headerLabel.setText("Choose Option");
     } */
+    private User currentUser;
+
+    public void setCurrentUser(User user) {
+        this.currentUser = user;
+    }
 
     @FXML
     public void handleLogin(ActionEvent event) {
@@ -54,6 +59,9 @@ public class UserOptionsPortalController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/FormInput.fxml")); 
             Parent root = loader.load();
 
+            FormInputController formInputController = loader.getController();
+            formInputController.setCurrentUser((ImmigrantUser) this.currentUser);
+
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();  
             stage.setScene(new Scene(root));
             stage.show();
@@ -67,6 +75,9 @@ public class UserOptionsPortalController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserPortal.fxml")); 
             Parent root = loader.load();
+
+            UserPortalController userPortalController = loader.getController();
+            userPortalController.setCurrentUser((ImmigrantUser) this.currentUser);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();  
             stage.setScene(new Scene(root));

@@ -7,67 +7,29 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.CheckBox;
 import javafx.stage.Stage;
 import java.io.IOException;
 import javafx.scene.Node;
 import javafx.event.ActionEvent;
 import javafx.application.Platform;
 
-/* 
-public class CreateAccountController {
-
-    @FXML
-    private TextField newUsernameField;
-
-    @FXML
-    private TextField emailField;
-
-    @FXML
-    private PasswordField newPasswordField;
-
-    @FXML
-    private Label creationMessage;
-
-    @FXML
-    public void handleCreateAccount() {
-        String username = newUsernameField.getText();
-        String email = emailField.getText();
-        String password = newPasswordField.getText();
-        
-        if(username.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            creationMessage.setText("Please fill in all fields.");
-        } else {
-            creationMessage.setText("Account created for " + username + "!");
-        }
-    }
-*/
-
-
-import javafx.scene.control.CheckBox;
-
 public class CreateAccountController {
 
     @FXML
     private TextField usernameField;
-
     @FXML
     private TextField emailField;
-
     @FXML
     private PasswordField passwordField;
-
     @FXML
     private TextField aNumberField;
-
     @FXML
     private TextField firstNameField;
-
     @FXML
     private TextField lastNameField;
-
     @FXML
     private CheckBox uscisOfficialCheckbox;
-
     @FXML
     private Label creationMessage;
 
@@ -81,20 +43,15 @@ public class CreateAccountController {
         String firstName = firstNameField.getText();
         String lastName = lastNameField.getText();
 
-        int anumber = 0; // Default value if input is invalid
-        if (!aNumberField.getText().isEmpty()) {
-            try {
-                anumber = Integer.parseInt(aNumberField.getText());
-            } catch (NumberFormatException e) {
-                creationMessage.setText("A-Number must be a valid number.");
-                return; // Exit the method to avoid proceeding with invalid data
-            }
-        } else {
-            creationMessage.setText("Please enter an A-Number.");
-            return; // Exit the method as the necessary field is empty
+        int anumber;
+        try {
+            anumber = Integer.parseInt(aNumberField.getText());
+        } catch (NumberFormatException e) {
+            creationMessage.setText("A-Number must be a valid number.");
+            return;
         }
-        
-        if(firstName.isEmpty() || lastName.isEmpty() || username.isEmpty() || email.isEmpty() || password.isEmpty()) {
+
+        if(firstName.isEmpty() || lastName.isEmpty() || username.isEmpty() || email.isEmpty() || password.isEmpty() || aNumberField.getText().isEmpty()) {
             creationMessage.setText("Please fill in all fields.");
             return;
         }
@@ -109,17 +66,16 @@ public class CreateAccountController {
             return;
         }
 
-        // Check if username is already taken
         if (databaseService.getUserByUsername(username) != null) {
             creationMessage.setText("Username already taken.");
             return;
         }
 
-        // Determine permission based on checkbox
         int permission = uscisOfficialCheckbox.isSelected() ? 1 : 0;
+        User newUser = permission == 1 ? new USCISOfficial(firstName, lastName, username, anumber, email, password, permission)
+                                        : new ImmigrantUser(firstName, lastName, username, anumber, email, password, permission);
 
-        // Save the user with the specified permission
-        databaseService.saveUser(firstName, lastName, username, anumber, email, password, permission);
+        databaseService.saveUser(newUser);
 
         creationMessage.setText("Account created for " + username + "! Redirecting to login...");
 
@@ -147,4 +103,3 @@ public class CreateAccountController {
         }
     }
 }
-

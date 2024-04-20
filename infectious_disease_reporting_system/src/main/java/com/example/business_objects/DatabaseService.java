@@ -1,17 +1,18 @@
 package com.example;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class DatabaseService {
     private static DatabaseService instance;
-    private Map<String, User> users = new HashMap<>();
+    private Map<Integer, User> users = new HashMap<>();
+    private Map<Integer, List<Form>> formsByUserId = new HashMap<>();
     private int lastUserId = 0;
 
-    // Private constructor prevents instantiation from other classes
     private DatabaseService() {}
 
-    // Global access point to the instance
     public static synchronized DatabaseService getInstance() {
         if (instance == null) {
             instance = new DatabaseService();
@@ -20,25 +21,43 @@ public class DatabaseService {
     }
 
     public User getUserByUsername(String username) {
-        return users.get(username);
+        // Assume User class has a getUsername() method
+        return users.values().stream()
+                .filter(u -> username.equals(u.getUsername()))
+                .findFirst()
+                .orElse(null);
     }
 
-    public void saveUser(String firstName, String lastName, String username, int anumber, String email, String password, int permission) {
-        User user = users.get(username);
-        if (user == null) {
-            // This is a new user
-            lastUserId++;
-            if (permission == 0) {
-                user = new ImmigrantUser(firstName, lastName, username, anumber, email, password, permission);
-            } else if (permission == 1) {
-                user = new USCISOfficial(firstName, lastName, username, anumber, email, password, permission);
-            }
-            user.setUserID(lastUserId);
-            users.put(username, user);
-        } else {
-            // Update existing user's details
-            user.setEmail(email);
-            user.setPermission(permission);
+    public void saveUser(User user) {
+        if (!users.containsKey(user.getUserID())) {
+            user.setUserID(++lastUserId);
+        }
+        users.put(user.getUserID(), user);
+    }
+
+    public List<Form> getFormsByUserId(int userId) {
+        return formsByUserId.getOrDefault(userId, new ArrayList<>());
+    }
+
+    public void saveForm(Form form) {
+        formsByUserId.computeIfAbsent(form.getUserID(), k -> new ArrayList<>()).add(form);
+    }
+
+    public void deleteForm(Form form) {
+        List<Form> userForms = formsByUserId.get(form.getUserID());
+        if (userForms != null) {
+            userForms.remove(form);
         }
     }
+
+    public List<Form> getAllForms() {
+        List<Form> allForms = new ArrayList<>();
+        for (User user : users.values()) {
+            if (user instanceof ImmigrantUser) {
+                allForms.addAll(((ImmigrantUser) user).getForms());
+            }
+        }
+        return allForms;
+    }
+    
 }

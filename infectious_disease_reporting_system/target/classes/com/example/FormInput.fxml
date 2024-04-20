@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
@@ -14,19 +15,19 @@
    <right>
       <AnchorPane prefHeight="116.0" prefWidth="417.0" BorderPane.alignment="CENTER">
          <children>
-            <TextField layoutX="161.0" layoutY="14.0" promptText="Enter text" />
+            <TextField fx:id="fullNameField" layoutX="161.0" layoutY="14.0" promptText="Enter full name" />
+            <TextField fx:id="dateOfBirthField" layoutX="161.0" layoutY="54.0" promptText="mm/dd/yyyy" />
+            <TextField fx:id="nationalityField" layoutX="161.0" layoutY="98.0" promptText="Enter nationality" />
+            <TextField fx:id="phoneNumberField" layoutX="161.0" layoutY="152.0" promptText="(XXX)-XXX-XXXX" />
+            <TextArea fx:id="diseaseReportField" layoutX="161.0" layoutY="190.0" prefHeight="116.0" prefWidth="230.0" promptText="Report any diseases you have." />
+            <Button layoutX="177.0" layoutY="418.0" mnemonicParsing="false" onAction="#handleSubmitForm" text="SUBMIT" />
+            <Label fx:id="feedbackLabel" layoutX="25.0" layoutY="384.0" prefHeight="17.0" prefWidth="364.0" text="" textFill="red" />
             <Text layoutX="54.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Full Name : " wrappingWidth="81.3994140625" />
-            <TextField layoutX="161.0" layoutY="54.0" promptText="mm/dd/yyyy" />
             <Text layoutX="52.0" layoutY="72.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth :" wrappingWidth="78.21630859375" />
-            <TextField layoutX="161.0" layoutY="98.0" promptText="Enter text" />
             <Text layoutX="52.0" layoutY="116.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nationality :" wrappingWidth="85.21630859375" />
-            <TextField layoutX="161.0" layoutY="152.0" promptText="(XXX)-XXX-XXXX" />
             <Text layoutX="52.0" layoutY="170.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Phone Number :" wrappingWidth="92.21630859375" />
-            <TextArea layoutX="161.0" layoutY="190.0" prefHeight="116.0" prefWidth="230.0" promptText="Report any dieseases you have ." />
             <Text layoutX="52.0" layoutY="203.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Report Diseases :" wrappingWidth="105.21630859375" />
-            <Button layoutX="186.0" layoutY="328.0" mnemonicParsing="false" onAction="#handleDocumentUpload" prefHeight="32.0" prefWidth="91.0" text="Upload" />
-            <Text layoutX="32.0" layoutY="349.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Upload medical records :" wrappingWidth="144.21630859375" />
-            <Button layoutX="177.0" layoutY="418.0" mnemonicParsing="false" onAction="#handleUserOptionsPortal" text="SUBMIT" />
+            <Text layoutX="22.0" layoutY="342.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Upload medical records :" wrappingWidth="144.21630859375" />
          </children>
       </AnchorPane>
    </right>

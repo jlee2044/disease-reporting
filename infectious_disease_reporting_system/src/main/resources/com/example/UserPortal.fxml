@@ -34,11 +34,12 @@
                         <TreeTableView fx:id="treeTableView" layoutX="21.0" layoutY="57.0" prefHeight="300.0" prefWidth="522.0">
                             <columns>
                                 <TreeTableColumn fx:id="formsColumn" prefWidth="262.0" text="Forms" />
-                                <TreeTableColumn fx:id="actionsColumn" minWidth="0.0" prefWidth="258.0" text="Status" />
+                                <TreeTableColumn fx:id="actionsColumn" minWidth="0.0" prefWidth="258.0" text="Actions" />
                             </columns>
                         </TreeTableView>
-                  <Button layoutX="406.0" layoutY="15.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
-                  <Button layoutX="468.0" layoutY="15.0" mnemonicParsing="false" onAction="#handleNotifications" text="Notifications" />
+                        <Button layoutX="406.0" layoutY="15.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
+                        <Button layoutX="468.0" layoutY="15.0" mnemonicParsing="false" onAction="#handleNotifications" text="Notifications" />
+                        <Button layoutX="21.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleUserOptions" text="Options" />
                     </children>
                 </AnchorPane>
             </content>

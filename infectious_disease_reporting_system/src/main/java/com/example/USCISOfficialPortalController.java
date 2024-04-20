@@ -16,6 +16,8 @@ import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.Parent;
+import java.util.List;
+
 
 public class USCISOfficialPortalController {
 
@@ -27,6 +29,15 @@ public class USCISOfficialPortalController {
 
     @FXML
     private TreeTableColumn<SubmissionDetail, String> actionsColumn;
+
+    private User currentUser;
+
+    public void setCurrentUser(User user) {
+        this.currentUser = user;
+        TreeItem<SubmissionDetail> rootItem = new TreeItem<>(new SubmissionDetail("Root", ""));
+        treeTableView.setRoot(rootItem);
+        populateTree(rootItem);
+    }
 
     @FXML
     public void initialize() {
@@ -42,33 +53,21 @@ public class USCISOfficialPortalController {
     }
 
     private void populateTree(TreeItem<SubmissionDetail> root) {
-        // First A number
-        TreeItem<SubmissionDetail> aNumberItem1 = new TreeItem<>(new SubmissionDetail("A123456789", ""));
-        TreeItem<SubmissionDetail> formItem1 = new TreeItem<>(new SubmissionDetail("Form 1", ""));
-        aNumberItem1.getChildren().add(formItem1);
-        
-        TreeItem<SubmissionDetail> dateItem1 = new TreeItem<>(new SubmissionDetail("Submitted on 01/01/2024", ""));
-        TreeItem<SubmissionDetail> submitterItem1 = new TreeItem<>(new SubmissionDetail("Name: John Doe", ""));
-        TreeItem<SubmissionDetail> locationItem1 = new TreeItem<>(new SubmissionDetail("Nationality: USA", ""));
-        TreeItem<SubmissionDetail> phoneItem1 = new TreeItem<>(new SubmissionDetail("Phone number: +1234567890", ""));
-        TreeItem<SubmissionDetail> reportItem1 = new TreeItem<>(new SubmissionDetail("Reported disease: Cholera", ""));
-        formItem1.getChildren().addAll(dateItem1, submitterItem1, locationItem1, phoneItem1, reportItem1);
+        List<Form> forms = DatabaseService.getInstance().getAllForms();
+        for (Form form : forms) {
+            TreeItem<SubmissionDetail> formItem = new TreeItem<>(new SubmissionDetail("Form ID: " + form.getFormID(), ""));
+            root.getChildren().add(formItem);
     
-        // Second A number
-        TreeItem<SubmissionDetail> aNumberItem2 = new TreeItem<>(new SubmissionDetail("A987654321", ""));
-        TreeItem<SubmissionDetail> formItem2 = new TreeItem<>(new SubmissionDetail("Form 2", ""));
-        aNumberItem2.getChildren().add(formItem2);
-    
-        TreeItem<SubmissionDetail> dateItem2 = new TreeItem<>(new SubmissionDetail("Submitted on 02/02/2024", ""));
-        TreeItem<SubmissionDetail> submitterItem2 = new TreeItem<>(new SubmissionDetail("Name: Jane Smith", ""));
-        TreeItem<SubmissionDetail> locationItem2 = new TreeItem<>(new SubmissionDetail("Nationality: Canada", ""));
-        TreeItem<SubmissionDetail> phoneItem2 = new TreeItem<>(new SubmissionDetail("Phone number: +1987654321", ""));
-        TreeItem<SubmissionDetail> reportItem2 = new TreeItem<>(new SubmissionDetail("Reported disease: Typhoid", ""));
-        formItem2.getChildren().addAll(dateItem2, submitterItem2, locationItem2, phoneItem2, reportItem2);
-    
-        root.getChildren().addAll(aNumberItem1, aNumberItem2);
+            // Add additional form details
+            formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Full Name: " + form.getFullName(), "")));
+            formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Nationality: " + form.getNationality(), "")));
+            formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Disease Name: " + form.getDiseaseName(), "")));
+            formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Status: " + form.getStatus(), "")));
+            formItem.getChildren().add(new TreeItem<>(new SubmissionDetail("Submitted on: " + form.getDateSubmitted().toString(), "")));
+        }
     }
-
+    
+    
     private void setupActionsColumn() {
         actionsColumn.setCellFactory(column -> new TreeTableCell<SubmissionDetail, String>() {
             @Override
