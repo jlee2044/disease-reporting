@@ -14,7 +14,6 @@ public class Form {
     private String status; // e.g., "Pending", "Reviewed", "Approved"
     private List<Document> documents; // List of documents associated with the form
     private LocalDateTime dateSubmitted;
-    private static int lastFormID = 0;
 
     public Form(String fullName, String dob, String nationality, int userID, String diseaseName) {
         this.userID = userID;
@@ -25,7 +24,6 @@ public class Form {
         this.status = "Pending"; // Default status
         this.documents = new ArrayList<>();
         this.dateSubmitted = LocalDateTime.now();
-        this.formID = ++lastFormID;
     }
 
     // Getters and setters
@@ -35,10 +33,6 @@ public class Form {
 
     public void setFormID(int formID) {
         this.formID = formID;
-    }
-
-    public static void resetFormIDCounter() {
-        lastFormID = 0;
     }
 
     public int getUserID() {

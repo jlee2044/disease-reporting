@@ -1,55 +1,66 @@
 package com.example;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
+import javafx.scene.control.TreeItem;
+import javafx.scene.control.TreeTableColumn;
+import javafx.scene.control.TreeTableView;
+import javafx.scene.control.cell.TreeItemPropertyValueFactory;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
 import java.io.IOException;
 import java.util.List;
 import java.time.LocalDateTime;
+import com.example.Notification; 
 
 public class NotificationsController {
 
     @FXML
-    private Label headerLabel;
+    private TreeTableView<Notification> notificationsTable;
     @FXML
-    private Button reportDiseaseButton;
+    private TreeTableColumn<Notification, LocalDateTime> dateColumn;
     @FXML
-    private Button userPortalButton;
-    @FXML
-    private Button loginButton;
-    @FXML
-    private ListView<String> notificationsList; 
+    private TreeTableColumn<Notification, String> messageColumn;
 
-    private User currentUser; 
+    private User currentUser;
 
     @FXML
     public void initialize() {
-        loadNotifications();
+        setupColumns();
+    }
+
+    private void setupColumns() {
+        dateColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("date"));
+        messageColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("message"));
     }
 
     public void setCurrentUser(ImmigrantUser user) {
-        this.currentUser = user; 
+        this.currentUser = user;
+        loadNotifications(); 
     }
 
     private void loadNotifications() {
+        TreeItem<Notification> root = new TreeItem<>();
+        notificationsTable.setRoot(root);
+        notificationsTable.setShowRoot(false);
+    
         if (currentUser instanceof ImmigrantUser) {
             List<Notification> notifications = DatabaseService.getInstance().getNotificationsByUserId(currentUser.getUserID());
-            notificationsList.getItems().clear();
+    
             for (Notification notification : notifications) {
-                notificationsList.getItems().add(formatNotification(notification));
+                TreeItem<Notification> notificationItem = new TreeItem<>(notification);
+                root.getChildren().add(notificationItem);
             }
         }
     }
-
-    private String formatNotification(Notification notification) {
-        return String.format("%s - %s", notification.getDate().toString(), notification.getMessage());
-    }
+    
 
     @FXML
     public void handleLogin(ActionEvent event) {

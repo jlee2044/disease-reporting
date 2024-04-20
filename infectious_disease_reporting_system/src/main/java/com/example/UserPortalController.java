@@ -219,13 +219,14 @@ public class UserPortalController {
     }
 
     @FXML
-    void handleUserOptions(ActionEvent event) {
+    void handleFormInput(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserOptionsPortal.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/FormInput.fxml"));
             Parent root = loader.load();
 
-            UserOptionsPortalController userOptionsPortal = loader.getController();
-            userOptionsPortal.setCurrentUser((ImmigrantUser) this.currentUser);
+            FormInputController formInputController = loader.getController();
+            formInputController.setCurrentUser((ImmigrantUser) this.currentUser);
+
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();

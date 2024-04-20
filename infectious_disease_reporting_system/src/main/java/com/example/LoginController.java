@@ -40,7 +40,7 @@ public class LoginController {
                         loader.setLocation(getClass().getResource("/com/example/USCISOfficialPortal.fxml"));
                         break;
                     case 0: // Regular user
-                        loader.setLocation(getClass().getResource("/com/example/UserOptionsPortal.fxml"));
+                        loader.setLocation(getClass().getResource("/com/example/UserPortal.fxml"));
                         break;
                     default:
                         feedbackLabel.setText("No valid permission set for this user.");
@@ -51,8 +51,8 @@ public class LoginController {
                     Object controller = loader.getController();
                     if (controller instanceof USCISOfficialPortalController) {
                         ((USCISOfficialPortalController) controller).setCurrentUser((USCISOfficial) user);
-                    } else if (controller instanceof UserOptionsPortalController) {
-                        ((UserOptionsPortalController) controller).setCurrentUser((ImmigrantUser) user);
+                    } else if (controller instanceof UserPortalController) {
+                        ((UserPortalController) controller).setCurrentUser((ImmigrantUser) user);
                     }
                     Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
                     stage.setScene(new Scene(root));

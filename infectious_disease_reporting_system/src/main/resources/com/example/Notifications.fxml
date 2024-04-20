@@ -14,7 +14,7 @@
    <left>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fitHeight="400.0" fitWidth="231.0" layoutX="-2.0" layoutY="1.0">
+            <ImageView fitHeight="400.0" fitWidth="209.0" layoutX="-2.0" layoutY="1.0">
                <image>
                   <Image url="@images/Login_picture.png" />
                </image>
@@ -23,7 +23,7 @@
       </AnchorPane>
    </left>
    <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="400.0" prefWidth="503.0" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="136.0" fitWidth="160.0" layoutX="110.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" />
             <Label layoutX="27.0" layoutY="21.0" prefHeight="50.0" prefWidth="187.0" text="Notifications" textAlignment="CENTER">
@@ -33,10 +33,10 @@
             </Label>
             <Button layoutX="283.0" layoutY="33.0" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
             <Button layoutX="268.0" layoutY="341.0" mnemonicParsing="false" onAction="#handleCreateUserPortal" text="User Portal" />
-            <TreeTableView layoutX="35.0" layoutY="100.0" prefHeight="200.0" prefWidth="311.0">
+            <TreeTableView fx:id="notificationsTable" layoutX="13.0" layoutY="100.0" prefHeight="200.0" prefWidth="370.0">
               <columns>
-                <TreeTableColumn prefWidth="96.0" text="Date" />
-                <TreeTableColumn prefWidth="214.0" text="Notification" />
+                <TreeTableColumn fx:id="dateColumn" prefWidth="82.0" text="Date" />
+                <TreeTableColumn fx:id="messageColumn" prefWidth="228.0" text="Notification" />
               </columns>
             </TreeTableView>
          </children>

@@ -35,7 +35,7 @@ public abstract class User {
     public void setLastName(String lastName) {
         this.lastName = lastName; 
     }
-    
+
     public int getUserID() {
         return userID;
     }
@@ -79,7 +79,6 @@ public abstract class User {
         if (checkPassword(oldPassword)) {
             this.password = newPassword;
         } else {
-            // Throw an exception or handle the error state
         }
     }
 
@@ -92,7 +91,6 @@ public abstract class User {
     }
 
     public boolean hasPermission(int permission) {
-        //users have permissions levels, higher level means more permissions
         return this.permission == permission;
     }
 }

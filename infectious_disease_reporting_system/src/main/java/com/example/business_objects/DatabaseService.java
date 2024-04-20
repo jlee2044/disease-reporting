@@ -13,8 +13,8 @@ public class DatabaseService {
     private Map<Integer, Form> formsById = new HashMap<>();
     private Map<Integer, List<Notification>> notificationsByUserId = new HashMap<>();
     
-    private int lastUserId = 0;   // To track the last user ID assigned
-    private int lastFormId = 0;   // To track the last form ID assigned
+    private int lastUserId = 0;   //To track the last user ID assigned
+    private int lastFormId = 0;   //To track the last form ID assigned
 
     private DatabaseService() {}
 
@@ -45,24 +45,37 @@ public class DatabaseService {
 
     public void saveForm(Form form) {
         System.out.println("Saving form for user ID: " + form.getUserID());
-        formsById.put(form.getFormID(), form);
-        formsByUserId.computeIfAbsent(form.getUserID(), k -> new ArrayList<>()).add(form);
-        System.out.println("Form added under user ID: " + form.getUserID() + " with form ID: " + form.getFormID());
+        if (form.getFormID() <= 0) {
+            form.setFormID(++lastFormId);
+        }
+        formsById.put(form.getFormID(), form); 
+        List<Form> userForms = formsByUserId.computeIfAbsent(form.getUserID(), k -> new ArrayList<>());
+
+        int index = -1;
+        for (int i = 0; i < userForms.size(); i++) {
+            if (userForms.get(i).getFormID() == form.getFormID()) {
+                index = i;
+                break;
+            }
+        }
+        if (index != -1) {
+            userForms.set(index, form); 
+        } else {
+            userForms.add(form); 
+        }
     }
-    
-    
     
 
     public void deleteForm(Form form) {
         List<Form> userForms = formsByUserId.get(form.getUserID());
         if (userForms != null) {
             userForms.remove(form);
-            formsById.remove(form.getFormID());  // Also remove form from ID map
+            formsById.remove(form.getFormID());  
         }
     }
 
     public List<Form> getAllForms() {
-        return new ArrayList<>(formsById.values());  // Return all forms using ID map
+        return new ArrayList<>(formsById.values());  
     }
 
     public void addNotification(int userId, Notification notification) {

@@ -50,9 +50,9 @@ public class FormInputController {
         currentUser.reportDisease(newForm); 
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserOptionsPortal.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserPortal.fxml"));
             Parent root = loader.load();
-            UserOptionsPortalController controller = loader.getController();
+            UserPortalController controller = loader.getController();
             controller.setCurrentUser(currentUser); 
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -65,4 +65,23 @@ public class FormInputController {
             feedbackLabel.setText("Error loading the next page: " + e.getMessage());
         }
     }
+
+    @FXML
+    public void handleCancel(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserPortal.fxml"));
+            Parent root = loader.load();
+
+            UserPortalController controller = loader.getController();
+            controller.setCurrentUser(currentUser); 
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        
+    }
+
 }

@@ -20,7 +20,7 @@
             <TextField fx:id="nationalityField" layoutX="161.0" layoutY="98.0" promptText="Enter nationality" />
             <TextField fx:id="phoneNumberField" layoutX="161.0" layoutY="152.0" promptText="(XXX)-XXX-XXXX" />
             <TextArea fx:id="diseaseReportField" layoutX="161.0" layoutY="190.0" prefHeight="116.0" prefWidth="230.0" promptText="Report any diseases you have." />
-            <Button layoutX="177.0" layoutY="418.0" mnemonicParsing="false" onAction="#handleSubmitForm" text="SUBMIT" />
+            <Button layoutX="173.0" layoutY="393.0" mnemonicParsing="false" onAction="#handleSubmitForm" text="SUBMIT" />
             <Label fx:id="feedbackLabel" layoutX="25.0" layoutY="384.0" prefHeight="17.0" prefWidth="364.0" text="" textFill="red" />
             <Text layoutX="54.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Full Name : " wrappingWidth="81.3994140625" />
             <Text layoutX="52.0" layoutY="72.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth :" wrappingWidth="78.21630859375" />
@@ -28,6 +28,7 @@
             <Text layoutX="52.0" layoutY="170.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Phone Number :" wrappingWidth="92.21630859375" />
             <Text layoutX="52.0" layoutY="203.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Report Diseases :" wrappingWidth="105.21630859375" />
             <Text layoutX="22.0" layoutY="342.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Upload medical records :" wrappingWidth="144.21630859375" />
+            <Button layoutX="177.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleCancel" text="Cancel" />
          </children>
       </AnchorPane>
    </right>
