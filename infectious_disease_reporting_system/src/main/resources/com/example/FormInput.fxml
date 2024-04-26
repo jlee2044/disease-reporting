@@ -27,7 +27,6 @@
             <Text layoutX="52.0" layoutY="116.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nationality :" wrappingWidth="85.21630859375" />
             <Text layoutX="52.0" layoutY="170.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Phone Number :" wrappingWidth="92.21630859375" />
             <Text layoutX="52.0" layoutY="203.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Report Diseases :" wrappingWidth="105.21630859375" />
-            <Text layoutX="22.0" layoutY="342.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Upload medical records :" wrappingWidth="144.21630859375" />
             <Button layoutX="177.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleCancel" text="Cancel" />
          </children>
       </AnchorPane>

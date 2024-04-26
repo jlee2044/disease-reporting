@@ -41,6 +41,17 @@ public class FormInputController {
             feedbackLabel.setText("All fields are required, please fill in all details.");
             return;
         }
+        
+        if (!dateOfBirthField.getText().matches("\\d{4}-\\d{2}-\\d{2}")) {
+            feedbackLabel.setText("Date of birth must be in the format YYYY-MM-DD.");
+            return;
+        }
+
+        // Validate phone number 
+        if (!phoneNumberField.getText().matches("\\d{10}")) {
+            feedbackLabel.setText("Phone number must be 10 digits.");
+            return;
+        }
 
         Form newForm = new Form(fullNameField.getText(), dateOfBirthField.getText(), nationalityField.getText(), currentUser.getUserID(), diseaseReportField.getText());
         newForm.setDiseaseName(diseaseReportField.getText()); 
