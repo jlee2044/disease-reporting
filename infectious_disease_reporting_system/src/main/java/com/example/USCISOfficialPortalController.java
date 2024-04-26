@@ -34,6 +34,7 @@ public class USCISOfficialPortalController {
     private DatabaseService databaseService = DatabaseService.getInstance();
     private Map<Integer, TreeItem<SubmissionDetail>> formTreeItems = new HashMap<>();
 
+    //initialize the tree
     @FXML
     public void initialize() {
         formsColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("detail"));
@@ -47,10 +48,12 @@ public class USCISOfficialPortalController {
         setupActionsColumn();
     }
 
+    //make sure that the current user is the user
     public void setCurrentUser(User user) {
         this.currentUser = user;
     }
 
+    //populate the tree with all of the user forms
     private void populateTree(TreeItem<SubmissionDetail> root) {
         List<Form> forms = databaseService.getAllForms();
         for (Form form : forms) {
@@ -65,7 +68,7 @@ public class USCISOfficialPortalController {
         }
     }
     
-
+    //update the form tree is any upates are needed
     private void updateFormTreeItem(Form form) {
         TreeItem<SubmissionDetail> item = formTreeItems.get(form.getFormID());
         if (item != null) {
@@ -73,6 +76,7 @@ public class USCISOfficialPortalController {
         }
     }
 
+    //update the form status to approved
     private void handleApprove(SubmissionDetail detail) {
         int formId = Integer.parseInt(detail.getDetail().split(": ")[1].split(",")[0].trim());
         Form form = databaseService.getFormById(formId);
@@ -82,6 +86,7 @@ public class USCISOfficialPortalController {
         sendNotificationAndUpdateUser(form);
     }
 
+    //update the form status to denied
     private void handleDeny(SubmissionDetail detail) {
         int formId = Integer.parseInt(detail.getDetail().split(": ")[1].split(",")[0].trim());
         Form form = databaseService.getFormById(formId);
@@ -91,6 +96,7 @@ public class USCISOfficialPortalController {
         sendNotificationAndUpdateUser(form);
     }
 
+    //sends the notification to the users notifications
     private void sendNotificationAndUpdateUser(Form form) {
         User user = databaseService.getUserById(form.getUserID());
         String message = "Your form with ID " + form.getFormID() + " has been " + form.getStatus() + ".";
@@ -98,6 +104,7 @@ public class USCISOfficialPortalController {
         databaseService.addNotification(user.getUserID(), notification);
     }
 
+    //custom message to user UI
     private void handleContact(SubmissionDetail detail) {
         TextInputDialog dialog = new TextInputDialog();
         dialog.setTitle("Custom Notification");
@@ -111,11 +118,13 @@ public class USCISOfficialPortalController {
         });
     }
 
+    //send notification methos
     private void sendCustomNotification(int userId, String message) {
         Notification notification = new Notification(userId, message, LocalDateTime.now());
         databaseService.addNotification(userId, notification);
     }
 
+    //sets up the buttons for each form
     private void setupActionsColumn() {
         actionsColumn.setCellFactory(column -> new TreeTableCell<SubmissionDetail, String>() {
             @Override
@@ -143,6 +152,7 @@ public class USCISOfficialPortalController {
         });
     }
 
+    //creates the approve, deny, message buttons
     private Button createButtonWithIcon(String imagePath) {
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
         icon.setFitHeight(16);
@@ -152,6 +162,7 @@ public class USCISOfficialPortalController {
         return button;
     }
 
+    //if the user clicks back to login
     @FXML
     public void handleLogin(ActionEvent event) {
         try {
@@ -165,6 +176,7 @@ public class USCISOfficialPortalController {
         }
     }
 
+    //inner class to handle the submission detail for the tree
     public static class SubmissionDetail {
         private StringProperty detail;
         private StringProperty action;
@@ -174,6 +186,7 @@ public class USCISOfficialPortalController {
             this.action = new SimpleStringProperty(action);
         }
 
+        //getters and setters methods
         public String getDetail() {
             return detail.get();
         }

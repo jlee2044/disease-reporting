@@ -29,10 +29,12 @@ public class FormInputController {
 
     private ImmigrantUser currentUser; 
 
+    //make sure that the user is correct for the screen
     public void setCurrentUser(ImmigrantUser currentUser) {
         this.currentUser = currentUser;
     }
 
+    //handle form submission and verify inputs
     @FXML
     public void handleSubmitForm(ActionEvent event) {
         if (fullNameField.getText().isEmpty() || dateOfBirthField.getText().isEmpty() ||
@@ -41,9 +43,9 @@ public class FormInputController {
             feedbackLabel.setText("All fields are required, please fill in all details.");
             return;
         }
-        
-        if (!dateOfBirthField.getText().matches("\\d{4}-\\d{2}-\\d{2}")) {
-            feedbackLabel.setText("Date of birth must be in the format YYYY-MM-DD.");
+
+        if (!dateOfBirthField.getText().matches("\\d{2}/\\d{2}/\\d{4}")) {
+            feedbackLabel.setText("Date of birth must be in the format MM/DD/YYYY.");
             return;
         }
 
@@ -53,6 +55,8 @@ public class FormInputController {
             return;
         }
 
+
+        //create new form store in database
         Form newForm = new Form(fullNameField.getText(), dateOfBirthField.getText(), nationalityField.getText(), currentUser.getUserID(), diseaseReportField.getText());
         newForm.setDiseaseName(diseaseReportField.getText()); 
 
@@ -60,6 +64,7 @@ public class FormInputController {
 
         currentUser.reportDisease(newForm); 
 
+        //change to user portal UI
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/UserPortal.fxml"));
             Parent root = loader.load();
@@ -70,6 +75,7 @@ public class FormInputController {
             stage.setScene(new Scene(root));
             stage.show();
 
+
             feedbackLabel.setText("Form submitted successfully.");
         } catch (IOException e) {
             e.printStackTrace();
@@ -77,6 +83,7 @@ public class FormInputController {
         }
     }
 
+    //if user presses cancel go back to user portal and dont save any form info
     @FXML
     public void handleCancel(ActionEvent event) {
         try {

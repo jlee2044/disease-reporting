@@ -36,16 +36,19 @@ public class NotificationsController {
         setupColumns();
     }
 
+    //sets up the tree columns
     private void setupColumns() {
         dateColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("date"));
         messageColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("message"));
     }
 
+    //sets the current user
     public void setCurrentUser(ImmigrantUser user) {
         this.currentUser = user;
         loadNotifications(); 
     }
 
+    //popiulates the notifications tree
     private void loadNotifications() {
         TreeItem<Notification> root = new TreeItem<>();
         notificationsTable.setRoot(root);
@@ -61,7 +64,7 @@ public class NotificationsController {
         }
     }
     
-
+    //send the user to login page
     @FXML
     public void handleLogin(ActionEvent event) {
         try {
@@ -76,6 +79,7 @@ public class NotificationsController {
         
     }
 
+    //send the user to their portal
     @FXML
     void handleCreateUserPortal(ActionEvent event) {
         try {

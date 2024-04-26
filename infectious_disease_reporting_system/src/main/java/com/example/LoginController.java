@@ -33,7 +33,7 @@ public class LoginController {
         User user = databaseService.getUserByUsername(username);
         if (user != null) {
             if (user.checkPassword(password)) {
-                FXMLLoader loader = new FXMLLoader();  // Declare loader here
+                FXMLLoader loader = new FXMLLoader(); 
                 // Check user permissions to determine which portal to open
                 switch (user.getPermission()) {
                     case 1: // USCIS official
@@ -62,9 +62,11 @@ public class LoginController {
                     feedbackLabel.setText("Error loading the scene: " + e.getMessage());
                 }
             } else {
+                //if the password is wrong, show to user
                 feedbackLabel.setText("Incorrect password.");
             }
         } else {
+            //of username is wrong, show to user
             feedbackLabel.setText("Username does not exist.");
         }
     }

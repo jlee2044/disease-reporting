@@ -47,6 +47,7 @@ public class UserPortalController {
         updateFormTableView();
     }
 
+    //initialize rthe table and children
     @FXML
     public void initialize() {
         formsColumn.setCellValueFactory(new TreeItemPropertyValueFactory<>("detail"));
@@ -55,12 +56,14 @@ public class UserPortalController {
         treeTableView.setShowRoot(false);
     }
 
+    //update the table if needed
     private void updateFormTableView() {
         ObservableList<TreeItem<FormDetail>> formItems = FXCollections.observableArrayList();
         
-        // Assuming DatabaseService has a method to get all forms for a given user
+        //get the forms from the database
         List<Form> forms = DatabaseService.getInstance().getFormsByUserId(currentUser.getUserID());
 
+        //populate the table with form values from databse
         for (Form form : forms) {
             HBox formActions = createFormActions(form);
             TreeItem<FormDetail> formItem = new TreeItem<>(new FormDetail("Form ID: " + form.getFormID(), formActions));
@@ -78,23 +81,27 @@ public class UserPortalController {
         treeTableView.setRoot(root);
     }
 
+        //action bot for deleting a form creation
     private HBox createFormActions(Form form) {
         Button deleteButton = new Button("Delete");
         deleteButton.setOnAction(event -> deleteForm(form));
         return new HBox(5, deleteButton);
     }
 
+    //action buttion for edit the form creation
     private HBox createEditButton(Form form, String field) {
         Button editButton = new Button("Edit");
         editButton.setOnAction(event -> editField(form, field));
         return new HBox(5, editButton);
     }
 
+    //method for deleting the form
     private void deleteForm(Form form) {
         DatabaseService.getInstance().deleteForm(form);
         updateFormTableView();
     }
 
+    //method for editing the form
     private void editField(Form form, String field) {
         Dialog<String> dialog = new Dialog<>();
         dialog.setTitle("Edit Form");
@@ -130,7 +137,7 @@ public class UserPortalController {
         });
     }
     
-    
+    //getters and setters for the fields
     private String getFieldValue(Form form, String field) {
         switch (field) {
             case "Disease Name": return form.getDiseaseName();
@@ -155,6 +162,7 @@ public class UserPortalController {
         }
     }
     
+    //inner class for the tree table
     public class FormDetail {
         private final StringProperty detail;
         private final ObjectProperty<HBox> action;
